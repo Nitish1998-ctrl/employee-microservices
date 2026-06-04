@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.grpc";
+
+service EmployeeValidationService {
+
+  rpc ValidateEmployee
+      (ValidateEmployeeRequest)
+      returns
+      (ValidateEmployeeResponse);
+
+}
+
+message ValidateEmployeeRequest {
+
+  int64 employeeId = 1;
+
+}
+
+message ValidateEmployeeResponse {
+
+  bool valid = 1;
+
+}
